@@ -17,12 +17,16 @@ dir.create("results", showWarnings = FALSE)
 dir.create("models", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
-# Compare 32 configurations covering different levels of
-# regularisation, kernel flexibility and predictor transformation.
+# Expand the cost grid because C = 100 was selected in all five
+# inner tuning procedures of the initial analysis. Keep the other
+# candidate settings unchanged to investigate the cost boundary.
+# This development-informed refinement is exploratory; the final
+# test partition remains excluded from model fitting and tuning.
+# There are now 48 candidate configurations.
 
 svm_grid <- expand.grid(
   Transformation = c("raw", "log"),
-  Cost = c(0.1, 1, 10, 100),
+  Cost = c(0.1, 1, 10, 100, 300, 1000),
   Gamma = c(0.01, 0.05, 0.1, 0.5),
   stringsAsFactors = FALSE)
 
@@ -457,18 +461,17 @@ diagnostics <- do.call(rbind, diagnostics)
 cat("\nSelected SVM specifications across outer folds:\n")
 print(selected)
 
-# Every outer tuning procedure selects C = 100 and gamma = 0.1.
-# Raw predictors are preferred in three folds and log predictors in two.
-# The cost optimum is at the upper grid boundary, so larger values
-# deserve investigation before the SVM specification is locked.
+# All five outer tuning procedures now select raw predictors.
+# Cost varies between 100 and 1000; gamma is 0.1 in four folds
+# and 0.05 in fold 2. Only fold 3 reaches the expanded cost boundary.
 
 cat("\nSupport vector and calibration diagnostics:\n")
 print(diagnostics)
 
-# Support vectors account for 14.62% to 16.22% of outer training samples.
-# Calibration slopes are positive (3.163 to 4.109) on the standardised
-# score scale. Positive slopes preserve within-model score rankings,
-# but do not establish reliable probability calibration by themselves.
+# Outer models use 279 to 327 support vectors. Calibration slopes
+# are positive and finite (3.743113 to 6.101073).
+# Positive slopes preserve rankings within each fitted SVM, but do not
+# establish that its probabilities are well calibrated.
 
 # 7.6 Pooled out-of-fold performance
 
@@ -501,23 +504,20 @@ comparison <- rbind(glm_comparison, svm_comparison)
 cat("\nComparison with logistic regression:\n")
 print(comparison, digits = 5, row.names = FALSE)
 
-# SVM log-loss is 0.14154 compared with 0.22235 for ridge,
-# a reduction of approximately 36.34%.
-# Brier score falls from 0.068542 to 0.040802 (40.47% reduction).
-# Brier Skill Score is 69.11% against the training-prevalence baseline.
+# Expanding the grid reduces pooled log-loss from 0.14154 to 0.13949
+# and the Brier score from 0.040802 to 0.039928. ROC-AUC declines
+# slightly from 0.97454 to 0.97388, while average precision rises to 0.90187.
+# Log-loss is the primary selection criterion, not ROC-AUC.
 
-# ROC-AUC and average precision increase to 0.97454 and 0.89629.
-# The SVM has lower log-loss and Brier score and higher ROC-AUC
-# than both GLMs in every outer fold.
+# Relative to ridge, log-loss is approximately 37.3% lower and Brier score is
+# 41.75% lower. Brier Skill Score is 69.77% against the prevalence baseline.
 
-# At the common threshold of 0.5, sensitivity reaches 75.19%
-# and specificity is 97.51%. Relative to ridge, 63 additional churn
-# cases are correctly identified and 28 fewer false positives occur.
-# F1 increases from 0.65915 to 0.79732.
+# At threshold 0.5, the SVM identifies 309 of 395 churn cases with 59
+# false positives. Ridge identifies 234 churn cases with 81 false positives.
+# Sensitivity improves to 78.23%, balanced accuracy to 87.73%, and F1 to 0.80996.
 
-# The results support nonlinear classification on development data.
-# The overlapping CV training partitions are not independent experiments;
-# statistical significance and final test performance remain unestablished.
+# These development estimates are exploratory because the expanded grid
+# was motivated by the initial CV results. The final test is unevaluated.
 
 write.csv(oof, "results/svm_oof_predictions.csv",
           row.names = FALSE)
@@ -561,12 +561,10 @@ print(final_best)
 cat("\nTen leading candidate configurations:\n")
 print(head(final_tuning$results, 10))
 
-# Raw predictors with C = 100 and gamma = 0.1 minimise log-loss
-# (0.1346686). The log specification at the same C and gamma has
-# higher ROC-AUC (0.9788326) but higher log-loss (0.1371704).
-# Selection follows the prespecified probability-based criterion.
-# These tuning scores are not independent performance estimates.
-# The cost grid boundary remains a limitation of this initial search.
+# The full-development optimum remains raw predictors, C = 100 and
+# gamma = 0.1, with tuning log-loss of 0.1346686. C = 100 is now
+# interior to the search range; further expansion is not pursued.
+# This tuning score is not an independent performance estimate.
 
 final_svm <- fit_calibrated_svm(
   train = dev,
@@ -589,13 +587,12 @@ cat("Percentage of development observations used as support vectors:",
 cat("\nFinal calibration parameters:\n")
 print(final_svm$calibration)
 
-# The refitted SVM uses 370 support vectors (14.665% of development data).
-# The logistic calibration intercept is -4.099782 and the slope is
-# 3.956949, applied to scores centred at -2.102264 and scaled by 2.116499.
-
-# Calibration scores originate from smaller training subsets than the
-# refitted SVM. Differences in score distributions may affect calibration;
-# reliability must be examined during the final comparative analysis.
+# The final model uses 370 support vectors (14.665% of development data).
+# Calibration parameters remain unchanged from the initial search.
+# The logistic calibrator has intercept -4.099782 and slope 3.956949
+# on the standardised decision-score scale. Calibration scores come
+# from smaller training subsets, so a distribution shift after refitting
+# is possible and requires assessment on held-out predictions.
 
 write.csv(final_tuning$results,
           "results/svm_final_tuning.csv",
