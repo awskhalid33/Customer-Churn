@@ -4,6 +4,7 @@
 "pROC","1.19.1",TRUE
 "brglm2","1.1.1",TRUE
 "hnp","1.2.7",TRUE
+"png","0.1.9",TRUE
 "randomForest","4.7.1.2",TRUE
 "keras3","1.5.1",TRUE
 "tensorflow","2.20.0",TRUE

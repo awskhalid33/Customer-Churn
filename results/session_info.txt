@@ -13,14 +13,29 @@ time zone: Europe/London
 tzcode source: internal
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] stats     graphics  grDevices utils     datasets 
+[6] methods   base     
 
 loaded via a namespace (and not attached):
- [1] randomForest_4.7-1.2 Matrix_1.7-4         hnp_1.2-7            glmnet_5.2           jsonlite_2.0.0       compiler_4.5.2      
- [7] Rcpp_1.1.0           zeallot_0.2.0        nleqslv_3.3.7        tensorflow_2.20.0    splines_4.5.2        tfruns_1.5.4        
-[13] png_0.1-9            statmod_1.5.2        reticulate_1.47.0    lattice_0.22-7       dotty_0.1.0          generics_0.1.4      
-[19] shape_1.4.6.1        iterators_1.0.14     MASS_7.3-66          pROC_1.19.1          keras3_1.5.1         nnet_7.3-20         
-[25] rlang_1.1.6          enrichwith_0.6       cli_3.6.5            magrittr_2.0.4       class_7.3-24         foreach_1.5.2       
-[31] grid_4.5.2           rstudioapi_0.17.1    base64enc_0.1-3      lifecycle_1.0.4      proxy_0.4-27         glue_1.8.0          
-[37] whisker_0.4.1        numDeriv_2016.8-1.1  codetools_0.2-20     survival_3.8-3       e1071_1.7-17         brglm2_1.1.1        
+ [1] randomForest_4.7-1.2 Matrix_1.7-4        
+ [3] hnp_1.2-7            glmnet_5.2          
+ [5] jsonlite_2.0.0       compiler_4.5.2      
+ [7] Rcpp_1.1.0           zeallot_0.2.0       
+ [9] nleqslv_3.3.7        tensorflow_2.20.0   
+[11] splines_4.5.2        tfruns_1.5.4        
+[13] png_0.1-9            statmod_1.5.2       
+[15] reticulate_1.47.0    lattice_0.22-7      
+[17] dotty_0.1.0          generics_0.1.4      
+[19] shape_1.4.6.1        iterators_1.0.14    
+[21] MASS_7.3-66          pROC_1.19.1         
+[23] keras3_1.5.1         nnet_7.3-20         
+[25] rlang_1.1.6          enrichwith_0.6      
+[27] cli_3.6.5            magrittr_2.0.4      
+[29] class_7.3-24         foreach_1.5.2       
+[31] grid_4.5.2           rstudioapi_0.17.1   
+[33] base64enc_0.1-3      lifecycle_1.0.4     
+[35] proxy_0.4-27         glue_1.8.0          
+[37] whisker_0.4.1        numDeriv_2016.8-1.1 
+[39] codetools_0.2-20     survival_3.8-3      
+[41] e1071_1.7-17         brglm2_1.1.1        
 [43] tools_4.5.2         

@@ -17,12 +17,13 @@ dir.create("results", showWarnings = FALSE)
 dir.create("models", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
-# Expand the cost grid because C = 100 was selected in all five
-# inner tuning procedures of the initial analysis. Keep the other
-# candidate settings unchanged to investigate the cost boundary.
-# This development-informed refinement is exploratory; the final
-# test partition remains excluded from model fitting and tuning.
-# There are now 48 candidate configurations.
+# The initial grid selected its upper cost boundary (C = 100)
+# in all five inner tuning procedures, motivating expansion to 300 and 1000.
+# Initial outer validation results had already been inspected, so this
+# refinement was development-informed rather than prespecified.
+# Revised outer CV estimates may consequently be optimistic.
+# Hyperparameter selection remains nested and the final test is protected.
+# The expanded grid contains 48 candidate configurations.
 
 svm_grid <- expand.grid(
   Transformation = c("raw", "log"),
@@ -158,10 +159,14 @@ predict_svm_scores <- function(fit, newdata) {
 
 # 7.3 Logistic calibration
 
-# Minimise penalised binary cross-entropy using optim().
-# A non-negative slope prevents reversal of decision score rankings.
-# The small fixed penalty protects against calibration separation.
-
+# Platt-style sigmoid calibration converts signed SVM scores into probabilities.
+# For standardised score z, p = plogis(a + b*z).
+# Minimise mean Bernoulli negative log-likelihood plus penalty*b^2/2.
+# The intercept is unpenalised and b >= 0 preserves weak score ordering.
+# The fixed penalty of 1e-4 limits divergence under calibration separation.
+# Explicit implementation allows grouped calibration folds rather than
+# relying on automatic probability estimation without group control.
+# Reference: Platt (1999).
 fit_calibrator <- function(y, score, penalty = 1e-4) {
   
   stopifnot(length(y) == length(score),
@@ -516,8 +521,9 @@ print(comparison, digits = 5, row.names = FALSE)
 # false positives. Ridge identifies 234 churn cases with 81 false positives.
 # Sensitivity improves to 78.23%, balanced accuracy to 87.73%, and F1 to 0.80996.
 
-# These development estimates are exploratory because the expanded grid
-# was motivated by the initial CV results. The final test is unevaluated.
+# The expanded grid was introduced after examining the initial CV results.
+# The reduction in log-loss is exploratory and may partly reflect
+# selection optimism. Independent assessment requires the protected test set.
 
 write.csv(oof, "results/svm_oof_predictions.csv",
           row.names = FALSE)

@@ -5,7 +5,7 @@
 stopifnot(file.exists("data/raw/Customer Churn.csv"),
           dir.exists("R"))
 
-required <- c("glmnet", "e1071", "pROC", "brglm2", "hnp")
+required <- c("glmnet", "e1071", "pROC", "brglm2", "hnp", "png")
 planned <- c("randomForest", "keras3", "tensorflow", "reticulate")
 packages <- unique(c(required, planned))
 

@@ -275,9 +275,14 @@ write.csv(do.call(rbind, ordinary_diagnostics), "results/glm_supp_mle_diagnostic
 
 # 8.4 Bias-reduced logistic regression for interpretation
 
-# Mean bias reduction avoids infinite estimates under separation without
-# collapsing age categories. Use the log specification chosen during development.
-# Coefficients are conditional associations, not causal effects.
+# Mean bias reduction for logistic regression is equivalent to maximising
+# l(beta) + 0.5 * log(det(I(beta))), where I is the Fisher information matrix.
+# This Jeffreys-prior penalty gives finite estimates under separation
+# for a full-rank design, without collapsing age categories.
+# Unlike ridge, its purpose here is bias reduction and coefficient inference.
+# Use the log specification selected during development.
+# Coefficients represent conditional associations, not causal effects.
+# Reference: Firth (1993); Kosmidis and Firth (2021).
 prep <- fit_preprocessor(dev, transformation = "log")
 model_data <- data.frame(Churn = dev$Churn, apply_preprocessor(dev, prep))
 
@@ -371,17 +376,50 @@ write.csv(data.frame(Attempts = B, Successful = sum(ok), Failed = sum(!ok)),
 # Numeric effects refer to one training SD on the corresponding transformed
 # or raw scale. Age effects compare against Age Group 3. Odds ratios are not risks.
 
+# Use model-based limits for Age Group 1 because the grouped bootstrap
+# cannot reproduce events absent from the observed sample.
+# The alternative interval is also approximate and assumes independence.
+
 png("figures/10_glm_odds_ratios.png", width = 2000, height = 1600, res = 200)
-par(mar = c(4.5, 11, 3, 1))
+
+par(mar = c(7, 11, 3, 1))
+
 z <- or_table[nrow(or_table):1, ]
 y <- seq_len(nrow(z))
-plot(z$OddsRatio, y, log = "x", xlim = range(c(z$OddsRatio, z$Lower95, z$Upper95, 1)),
-     ylim = c(0.5, nrow(z) + 0.5), yaxt = "n", pch = 19, col = "steelblue",
-     xlab = "Adjusted odds ratio (log scale)", ylab = "",
-     main = "Bias-reduced GLM: grouped bootstrap intervals")
-axis(2, at = y, labels = z$Term, las = 1, cex.axis = 0.8)
-segments(z$Lower95, y, z$Upper95, y, col = "steelblue", lwd = 2)
+
+sparse <- z$Term == "AgeGroup1"
+
+lower <- ifelse(sparse, z$ModelBasedLower95, z$Lower95)
+upper <- ifelse(sparse, z$ModelBasedUpper95, z$Upper95)
+
+colours <- ifelse(sparse, "darkorange3", "steelblue")
+
+labels <- z$Term
+labels[sparse] <- "AgeGroup1*"
+
+ticks <- c(0.002, 0.01, 0.1, 1, 10, 100)
+
+plot(z$OddsRatio, y, log = "x",
+     xlim = range(c(lower, upper, ticks)),
+     ylim = c(0.5, nrow(z) + 0.5),
+     xaxt = "n", yaxt = "n", pch = 19,
+     col = colours,
+     xlab = "Adjusted odds ratio (log scale)",
+     ylab = "",
+     main = "Bias-reduced GLM: adjusted odds ratios")
+
+axis(1, at = ticks, labels = ticks)
+axis(2, at = y, labels = labels, las = 1, cex.axis = 0.8)
+
+segments(lower, y, upper, y, col = colours, lwd = 2)
 abline(v = 1, lty = 2, col = "grey40")
+
+mtext("Blue: approximate 95% grouped bootstrap intervals",
+      side = 1, line = 4, cex = 0.75)
+
+mtext("* Orange: model-based Wald interval; zero observed churn events",
+      side = 1, line = 5.2, cex = 0.75, col = "darkorange3")
+
 dev.off()
 
 # 8.5 Half-normal envelope
