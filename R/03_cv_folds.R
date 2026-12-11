@@ -43,6 +43,9 @@ dev_group <- group_id[dev_index]
 # Groups are classified as churn-only, non-churn-only or mixed.
 # Random allocation within each stratum distributes groups
 # across folds without separating identical predictor profiles.
+# Grouped CV prevents identical retained predictor profiles from
+# crossing training and validation boundaries, reducing the risk
+# of optimistic performance estimates from duplicated records.
 
 make_grouped_folds <- function(y, group, k = 5, seed = 6100) {
   
@@ -97,6 +100,8 @@ make_grouped_folds <- function(y, group, k = 5, seed = 6100) {
 
 # Outer folds estimate the performance of the complete
 # modelling and hyperparameter selection procedures.
+# Nested CV separates hyperparameter selection from the evaluation
+# of the resulting modelling procedure.
 
 k_outer <- 5
 k_inner <- 5

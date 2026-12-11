@@ -142,6 +142,9 @@ apply_preprocessor <- function(d, prep) {
 
 # Numerical clipping prevents log(0). Unmodified probabilities
 # are retained for the Brier score and ranking metrics.
+# Log-loss is a strictly proper scoring rule that rewards accurate
+# probabilities and penalises confident incorrect predictions.
+# It is the primary criterion for hyperparameter selection.
 
 log_loss <- function(y, p) {
   
@@ -156,7 +159,8 @@ log_loss <- function(y, p) {
   
   -mean(y * log(p) + (1 - y) * log1p(-p))
 }
-
+# Brier score measures mean squared probability prediction error.
+# Lower values indicate more accurate probability estimates.
 brier_score <- function(y, p) {
   
   stopifnot(length(y) == length(p),
@@ -184,7 +188,8 @@ roc_auc <- function(y, p) {
 
 # Average precision is the recall-weighted sum of precision.
 # Tied probabilities are evaluated at a common threshold.
-
+# Average precision summarises precision across recall increments
+# and complements ROC-AUC given the relatively low churn prevalence.
 average_precision <- function(y, p) {
   
   stopifnot(sum(y == 1) > 0)
@@ -224,6 +229,10 @@ score_probabilities <- function(y, p, p_baseline,
   
   baseline <- rep(p_baseline, length.out = length(y))
   
+  # Brier Skill Score measures proportional improvement relative to
+  # the training-prevalence benchmark. Negative values indicate
+  # performance inferior to the baseline.
+  
   bs <- brier_score(y, p)
   bs_baseline <- brier_score(y, baseline)
   
@@ -233,6 +242,9 @@ score_probabilities <- function(y, p, p_baseline,
   tn <- sum(predicted == 0 & y == 0)
   fp <- sum(predicted == 1 & y == 0)
   fn <- sum(predicted == 0 & y == 1)
+  
+  # Balanced accuracy gives equal weight to sensitivity and specificity,
+  # preventing the majority class from dominating the accuracy measure.
   
   sensitivity <- tp / (tp + fn)
   specificity <- tn / (tn + fp)
