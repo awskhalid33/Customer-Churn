@@ -380,6 +380,11 @@ write.csv(data.frame(Attempts = B, Successful = sum(ok), Failed = sum(!ok)),
 # cannot reproduce events absent from the observed sample.
 # The alternative interval is also approximate and assumes independence.
 
+# Age Group 5 contains only 2 churn events among 123 development observations.
+# Its adjusted OR is 0.1039 with a grouped bootstrap interval of 0.0239 to 0.3176.
+# Sparse events limit inferential reliability despite the interval excluding one.
+# The association should therefore be interpreted cautiously.
+
 png("figures/10_glm_odds_ratios.png", width = 2000, height = 1600, res = 200)
 
 par(mar = c(7, 11, 3, 1))

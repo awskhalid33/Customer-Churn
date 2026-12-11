@@ -467,8 +467,10 @@ cat("\nSelected SVM specifications across outer folds:\n")
 print(selected)
 
 # All five outer tuning procedures now select raw predictors.
-# Cost varies between 100 and 1000; gamma is 0.1 in four folds
-# and 0.05 in fold 2. Only fold 3 reaches the expanded cost boundary.
+# Cost varies between 100 and 1000; gamma is 0.1 in four folds and 0.05 in fold 2.
+# Fold 3 selects C = 1000, the upper grid boundary, so its optimum may lie beyond the search range.
+# The final full-development choice of C = 100 is interior to the expanded grid.
+# No further expansion is undertaken to limit development-informed refinement.
 
 cat("\nSupport vector and calibration diagnostics:\n")
 print(diagnostics)
