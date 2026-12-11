@@ -20,6 +20,10 @@
 
 # RStudio files
 .Rproj.user/
+*.Rproj
+
+# macOS system files
+.DS_Store
 
 # produced vignettes
 vignettes/*.html
