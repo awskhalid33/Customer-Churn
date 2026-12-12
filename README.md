@@ -34,6 +34,24 @@ The TensorFlow backend is configured for CPU execution. Successful model constru
 
 TensorFlow emits diagnostic messages concerning the unrecognised use_unbounded_threadpool operation attribute. The backend reports that the attribute is ignored. Training, prediction, numerical validation and model serialisation checks complete successfully despite these messages. The software environment is retained to preserve the verified configuration.
 
+### Python Environment
+
+To recreate the deep learning environment, create a virtual environment using Python 3.11 and install the verified Python package versions:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install keras==3.16.0 tensorflow==2.22.0
+```
+
+Configure reticulate to use the corresponding Python interpreter before initialising Keras or TensorFlow in a fresh R session.
+
+```r
+reticulate::use_python(".venv/bin/python", required = TRUE)
+```
+
+These installation commands target macOS and Linux. Package availability and interpreter paths may differ across operating systems. Recreation of the environment on another machine has not been independently verified.
+
 
 ### Execution
 
@@ -48,6 +66,31 @@ source("run_all.R")
 The script checks package availability and executes the development analysis in the required order, including data quality checks, grouped validation, exploratory analysis, logistic regression, support vector machines, supplementary GLM inference, random forest and deep neural networks. A synthetic neural network test additionally verifies the deep learning environment.
 
 Individual modelling scripts may also be executed separately once their prerequisite data partitions and results have been generated.
+
+### Protected Test Evaluation
+
+The protected test evaluation is implemented separately in `R/11_final_evaluation.R`. The evaluation protocol and frozen-input checksum manifest were committed before test performance was examined.
+
+To reproduce the published test results, use the original committed model objects and evaluation inputs in a fresh repository checkout. Do not first execute `run_all.R`, as regenerated model objects may differ at the binary level and invalidate the checksum manifest.
+
+First perform the preliminary verification:
+
+```r
+Sys.unsetenv("CHURN_EVALUATE_TEST")
+source("R/11_final_evaluation.R")
+```
+
+Then explicitly enable protected test evaluation:
+
+```r
+Sys.setenv(CHURN_EVALUATE_TEST = "yes")
+source("R/11_final_evaluation.R")
+Sys.unsetenv("CHURN_EVALUATE_TEST")
+```
+
+The evaluation uses the 627 protected observations, comprising 564 distinct retained predictor profiles. No model retraining, hyperparameter tuning, recalibration or threshold optimisation is performed.
+
+The complete methodology is documented in `FINAL_EVALUATION_PROTOCOL.md`. Numerical results and diagnostic figures are retained in `results/` and `figures/`, respectively.
 
 ### Execution Times
 
@@ -114,6 +157,31 @@ TensorFlow deterministic operations and fixed random seeds are used to support r
 The final neural network is stored in native Keras format, with separate preprocessing and specification metadata. A prediction-equivalence check verifies successful model serialisation.
 
 Random seeds and validation manifests are retained to support reproducibility. The development pipeline does not evaluate the protected test partition.
+
+### Final Evaluation Results
+
+The DNN was selected before protected test evaluation because it achieved the lowest pooled development cross-validation log-loss.
+
+| Model | Development log-loss | Test log-loss | Test Brier score | Test ROC-AUC |
+|---|---:|---:|---:|---:|
+| Baseline | 0.434019 | 0.438855 | 0.134061 | 0.500000 |
+| Ordinary GLM | 0.223743 | 0.230388 | 0.071530 | 0.933245 |
+| Ridge GLM | 0.222346 | 0.237600 | 0.073253 | 0.927571 |
+| SVM | 0.139492 | 0.092880 | 0.025860 | 0.992846 |
+| Random forest | 0.127151 | 0.099814 | 0.028199 | 0.992884 |
+| DNN | 0.123299 | 0.090909 | 0.028023 | 0.990987 |
+
+The DNN retains the lowest log-loss on the protected test partition and correctly identifies 88 of the 100 churners at the fixed classification threshold of 0.5.
+
+The primary paired difference in test log-loss between DNN and random forest is -0.008905, with a 95% grouped bootstrap percentile interval of [-0.027725, 0.011806]. All 1,999 bootstrap replicates completed successfully.
+
+The interval includes zero. Consequently, the evidence does not establish superiority of the DNN over random forest. Secondary comparisons similarly do not establish superiority over SVM, although substantial improvements over both logistic regression benchmarks are observed.
+
+SVM achieves the lowest test Brier score and highest average precision, while random forest achieves the highest ROC-AUC. Operational model preference therefore depends on the relative importance of probability accuracy, discrimination, classification costs and computational complexity.
+
+The bootstrap intervals quantify test-sample uncertainty conditional on the frozen fitted models and assume independent predictor-profile groups. They do not capture model-training uncertainty or establish external generalisability. Secondary intervals are unadjusted for multiple comparisons.
+
+The protected test evaluation completed with all frozen-input checksums unchanged. Full numerical results are available in `results/test_model_comparison.csv` and `results/test_paired_differences.csv`.
 
 ### Methodological References
 
