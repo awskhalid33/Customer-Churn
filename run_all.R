@@ -6,10 +6,9 @@ stopifnot(file.exists("data/raw/Customer Churn.csv"),
           dir.exists("R"))
 
 required <- c("glmnet", "e1071", "pROC", "brglm2", "hnp", "png",
-              "keras3", "tensorflow", "reticulate")
+              "randomForest", "keras3", "tensorflow", "reticulate")
 
-planned <- c("randomForest")
-packages <- unique(c(required, planned))
+packages <- required
 
 installed <- vapply(packages, requireNamespace, logical(1), quietly = TRUE)
 versions <- vapply(packages, function(p) {
@@ -29,7 +28,7 @@ write.csv(version_record, "results/package_versions.csv", row.names = FALSE)
 scripts <- c("01_data_quality.R", "02_validation_design.R",
              "03_cv_folds.R", "04_eda.R", "05_model_functions.R",
              "06_logistic_regression.R", "07_support_vector_machine.R",
-             "08_glm_supplementary.R")
+             "08_glm_supplementary.R", "09_random_forest.R")
 
 paths <- file.path("R", scripts)
 stopifnot(all(file.exists(paths)))

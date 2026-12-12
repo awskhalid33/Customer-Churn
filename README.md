@@ -46,7 +46,7 @@ Run:
 source("run_all.R")
 ```
 
-The script checks package availability and executes the development analysis in the required order, including data quality checks, grouped validation, exploratory analysis, logistic regression, support vector machines and supplementary GLM inference.
+The script checks package availability and executes the development analysis in the required order, including data quality checks, grouped validation, exploratory analysis, logistic regression, support vector machines, supplementary GLM inference and random forest. A synthetic neural network test verifies the deep learning environment.
 
 Individual modelling scripts may also be executed separately once their prerequisite data partitions and results have been generated.
 
@@ -56,19 +56,20 @@ The following elapsed times were recorded using R 4.5.2 on macOS (Apple Silicon)
 
 | Script | Runtime (seconds) |
 |---|---:|
-| `01_data_quality.R` | 0.054 |
-| `02_validation_design.R` | 0.034 |
-| `03_cv_folds.R` | 0.045 |
-| `04_eda.R` | 12.459 |
-| `05_model_functions.R` | 0.568 |
+| `01_data_quality.R` | 0.088 |
+| `02_validation_design.R` | 0.011 |
+| `03_cv_folds.R` | 0.072 |
+| `04_eda.R` | 16.321 |
+| `05_model_functions.R` | 0.577 |
 | `06_logistic_regression.R` | 1.454 |
-| `07_support_vector_machine.R` | 75.578 |
-| `08_glm_supplementary.R` | 13.933 |
-| **Total** | **104.125** |
+| `07_support_vector_machine.R` | 75.990 |
+| `08_glm_supplementary.R` | 13.697 |
+| `09_random_forest.R` | 113.648 |
+| **Total** | **221.858** |
 
-The SVM is the most computationally intensive component because it evaluates 48 candidate configurations using nested grouped cross-validation and additional calibration folds.
+Random forest and SVM are the most computationally intensive components of the current pipeline. Random forest evaluates 12 candidate configurations with 500 trees per forest, while SVM evaluates 48 configurations with additional grouped probability calibration folds.
 
-The measured analysis takes approximately 1.74 minutes, excluding package checks and backend verification. Execution times vary with hardware and software configuration.
+The measured analysis takes approximately 3.70 minutes, excluding package checks and backend verification. Execution times vary with hardware and software configuration.
 
 Individual script runtimes are recorded automatically in `results/runtime.csv`.
 
@@ -91,6 +92,12 @@ The expanded SVM cost grid was introduced following the initial development anal
 
 The third outer training partition selects C = 1000, the upper boundary of the expanded cost grid, suggesting that its optimum may lie beyond the search range. The final full-development specification selects C = 100. No further grid expansion is undertaken to limit development-informed refinement.
 
+Random forest hyperparameters are selected using a fixed grid of 12 candidate configurations within nested grouped cross-validation. Each forest contains 500 trees. Out-of-bag estimates are not used for model selection because identical predictor profiles may appear in both in-bag and out-of-bag observations.
+
+The final development-data specification selects mtry = 10 and nodesize = 1, corresponding to bagging without random predictor subsampling. Both hyperparameters are at their feasible boundaries.
+
+Smoothed tree-vote proportions are used as probability estimates. Grouped validation permutation importance provides descriptive interpretation without influencing predictor selection.
+
 Random seeds and validation manifests are retained to support reproducibility. The development pipeline does not evaluate the protected test partition.
 
 ### Methodological References
@@ -100,3 +107,5 @@ Firth, D. (1993). Bias reduction of maximum likelihood estimates. *Biometrika*, 
 Kosmidis, I. and Firth, D. (2021). Jeffreys-prior penalty, finiteness and shrinkage in binomial-response generalized linear models. *Biometrika*, 108(1), 71–82. https://doi.org/10.1093/biomet/asaa052
 
 Platt, J. C. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In *Advances in Large Margin Classifiers*, pp. 61–74.
+
+Breiman, L. (2001). Random forests. *Machine Learning*, 45, 5–32. https://doi.org/10.1023/A:1010933404324
