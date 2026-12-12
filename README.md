@@ -183,6 +183,40 @@ The bootstrap intervals quantify test-sample uncertainty conditional on the froz
 
 The protected test evaluation completed with all frozen-input checksums unchanged. Full numerical results are available in `results/test_model_comparison.csv` and `results/test_paired_differences.csv`.
 
+### Supplementary Threshold and Decision-Cost Analysis
+
+An exploratory threshold analysis was conducted after the protected test evaluation using only the archived development out-of-fold predictions.
+
+The analysis compares the conventional threshold of 0.5, theoretical cost-sensitive thresholds and empirically cost-minimising thresholds under four hypothetical false-negative to false-positive cost ratios.
+
+With false-positive cost normalised to one, the minimum observed development misclassification costs are:
+
+| Model | 1:1 | 2:1 | 5:1 | 10:1 |
+|---|---:|---:|---:|---:|
+| Ordinary GLM | 247 | 402 | 637 | 753 |
+| Ridge GLM | 240 | 376 | 601 | 759 |
+| SVM | 129 | 175 | 282 | 408 |
+| Random forest | 109 | 139 | 204 | 266 |
+| DNN | 131 | 186 | 247 | 327 |
+
+Random forest achieves the lowest empirically optimised development cost across all four investigated scenarios.
+
+Under the 5:1 cost ratio, the theoretical DNN threshold of 0.1667 reduces observed misclassification cost from 378 to 273 units. Its empirical threshold of approximately 0.1348 reduces this cost to 247 units, while random forest achieves a minimum of 204 units.
+
+These findings illustrate the distinction between probability prediction and cost-sensitive classification. The DNN remains the selected probability model under the original log-loss criterion.
+
+The empirical thresholds are selected and assessed on the same development OOF predictions, so their estimated costs are subject to selection optimism. The predictions also originate from different outer-fold fitted models, meaning that the thresholds may not transfer directly to the final fitted classifiers.
+
+The assumed costs are hypothetical and do not account for intervention effectiveness, customer profitability or campaign budgets.
+
+To reproduce the supplementary analysis using the archived development outputs, run:
+
+```r
+source("R/12_threshold_analysis.R")
+```
+
+This script does not access protected test predictions or outcomes, retrain models or modify the prespecified evaluation protocol. The original protected test classification threshold remains fixed at 0.5.
+
 ### Methodological References
 
 Firth, D. (1993). Bias reduction of maximum likelihood estimates. *Biometrika*, 80(1), 27–38. https://doi.org/10.1093/biomet/80.1.27
