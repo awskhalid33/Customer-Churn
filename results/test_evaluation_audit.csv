@@ -1,0 +1,2 @@
+"DevelopmentCommit","SelectedModel","PrimaryComparator","PrimaryMetric","Threshold","N","Groups","Churn","BootstrapSeed","Replicates","Attempts"
+"de6c8b48518c870a88b1be7269c0755a5170a160","DNN","RF","LogLoss",0.5,627,564,100,11201,1999,1999
