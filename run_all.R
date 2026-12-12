@@ -28,7 +28,7 @@ write.csv(version_record, "results/package_versions.csv", row.names = FALSE)
 scripts <- c("01_data_quality.R", "02_validation_design.R",
              "03_cv_folds.R", "04_eda.R", "05_model_functions.R",
              "06_logistic_regression.R", "07_support_vector_machine.R",
-             "08_glm_supplementary.R", "09_random_forest.R")
+             "08_glm_supplementary.R", "09_random_forest.R", "10_deep_neural_network.R")
 
 paths <- file.path("R", scripts)
 stopifnot(all(file.exists(paths)))
