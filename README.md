@@ -189,7 +189,23 @@ An exploratory threshold analysis was conducted after the protected test evaluat
 
 The analysis compares the conventional threshold of 0.5, theoretical cost-sensitive thresholds and empirically cost-minimising thresholds under four hypothetical false-negative to false-positive cost ratios.
 
-With false-positive cost normalised to one, the minimum observed development misclassification costs are:
+With false-positive cost normalised to one, the theoretical decision threshold is 1/(1 + r), where r denotes the false-negative to false-positive cost ratio. This rule assumes calibrated probabilities and constant misclassification costs.
+
+The observed development misclassification costs under the theoretical decision rule are:
+
+| Model | 1:1 | 2:1 | 5:1 | 10:1 |
+|---|---:|---:|---:|---:|
+| Ordinary GLM | 250 | 406 | 654 | 802 |
+| Ridge GLM | 242 | 383 | 613 | 769 |
+| SVM | 145 | 184 | 300 | 460 |
+| Random forest | 128 | 140 | 242 | 389 |
+| DNN | 134 | 190 | 273 | 346 |
+
+Random forest achieves the lowest observed cost under the theoretical decision rule in three of the four scenarios. DNN achieves the lowest cost under the 10:1 scenario, reducing observed cost by approximately 11.05% relative to random forest.
+
+Since the theoretical thresholds are determined by the assumed costs rather than selected using the observed outcomes, these comparisons are less susceptible to threshold-selection optimism.
+
+The minimum observed costs obtained through empirical threshold optimisation are:
 
 | Model | 1:1 | 2:1 | 5:1 | 10:1 |
 |---|---:|---:|---:|---:|
@@ -199,21 +215,19 @@ With false-positive cost normalised to one, the minimum observed development mis
 | Random forest | 109 | 139 | 204 | 266 |
 | DNN | 131 | 186 | 247 | 327 |
 
-Random forest achieves the lowest empirically optimised development cost across all four investigated scenarios.
+Random forest achieves the lowest empirically minimised development cost across all four scenarios. These minima are optimistic, sample-specific lower bounds on observed misclassification costs, rather than independently validated estimates of future performance.
 
-Under the 5:1 cost ratio, the theoretical DNN threshold of 0.1667 reduces observed misclassification cost from 378 to 273 units. Its empirical threshold of approximately 0.1348 reduces this cost to 247 units, while random forest achieves a minimum of 204 units.
+Under the 5:1 cost ratio, the theoretical DNN threshold of 0.1667 reduces observed cost from 378 to 273 units. Its empirical threshold of approximately 0.1348 reduces this cost further to 247 units.
 
-These findings illustrate the distinction between probability prediction and cost-sensitive classification. The DNN remains the selected probability model under the original log-loss criterion.
+Random forest benefits substantially from empirical threshold optimisation in several scenarios. The differences between its theoretical and empirical thresholds are consistent with imperfect calibration of its smoothed vote probabilities, as observed in the reliability diagrams, although sampling variation and selection optimism may also contribute.
 
-The empirical thresholds are selected and assessed on the same development OOF predictions, so their estimated costs are subject to selection optimism. The predictions also originate from different outer-fold fitted models, meaning that the thresholds may not transfer directly to the final fitted classifiers.
+These findings illustrate the distinction between probability prediction, calibration and cost-sensitive classification. The DNN remains the selected probability model under the original log-loss criterion.
+
+The empirical thresholds are selected and assessed on the same development OOF predictions. These predictions also originate from different outer-fold fitted models, meaning that the thresholds may not transfer directly to the final fitted classifiers.
 
 The assumed costs are hypothetical and do not account for intervention effectiveness, customer profitability or campaign budgets.
 
-To reproduce the supplementary analysis using the archived development outputs, run:
-
-```r
-source("R/12_threshold_analysis.R")
-```
+To reproduce the supplementary analysis using the archived development outputs, run `source("R/12_threshold_analysis.R")` from the repository root.
 
 This script does not access protected test predictions or outcomes, retrain models or modify the prespecified evaluation protocol. The original protected test classification threshold remains fixed at 0.5.
 
