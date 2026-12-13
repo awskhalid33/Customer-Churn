@@ -225,9 +225,14 @@ In a fresh checkout with the archived inputs intact, run:
 source("R/12_threshold_analysis.R")
 source("R/13_dependence_sensitivity.R")
 source("R/14_dependence_model_comparison.R")
+source("R/15_report_figures.R")
 ```
 
 Section 12 uses archived OOF probabilities. Section 13 generates the alternative fold manifest and diagnostics. Section 14 uses that manifest, imports whitelisted fitting functions without executing the original training scripts, and refits fixed specifications on development folds only. Sections 12–14 do not modify the original evaluation outputs or save replacement final models. Configure the Python backend before Section 14.
+
+Script 15 generates the combined validation sensitivity figure directly from the archived pooled and fold-specific performance scores. It reconciles all 12 pooled log-loss values with the 60 individual fold scores and verifies that the input checksums remain unchanged. No model fitting or protected test evaluation is performed.
+
+The resulting [Figure 30](figures/30_report_grouped_validation.svg) is used as Figure 6.2 in the academic report.
 
 #### C. Reproduce the development training pipeline
 
@@ -269,10 +274,11 @@ The development pipeline took approximately 20.80 minutes, excluding package che
 | `R/12_threshold_analysis.R` | Exploratory decision-cost analysis |
 | `R/13_dependence_sensitivity.R` | Dependence diagnostics and alternative fold construction |
 | `R/14_dependence_model_comparison.R` | Fixed-specification validation sensitivity |
+| `R/15_report_figures.R` | Reproducible report visualisation of grouped validation sensitivity |
 | `data/raw/` | Original, unmodified dataset |
 | `data/splits/` | Original holdout and CV manifests |
 | `results/` | Numerical results, alternative fold manifest, checksum and version records |
-| `figures/` | 29 exploratory, diagnostic and comparative figures |
+| `figures/` | 30 exploratory, diagnostic and comparative figures |
 | `models/` | Frozen fitted models and preprocessing objects |
 | `FINAL_EVALUATION_PROTOCOL.md` | Prespecified evaluation methodology |
 | `run_all.R` | Development-only execution pipeline |
