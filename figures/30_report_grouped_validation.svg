@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="690" viewBox="0 0 1400 690">
+<rect width="1400" height="690" fill="white"/>
+<text x="20.00" y="38.00" font-family="Arial, sans-serif" font-size="31" fill="#183646" font-weight="bold" text-anchor="start">Churn probability errors under two grouping rules</text>
+<text x="20.00" y="73.00" font-family="Arial, sans-serif" font-size="22" fill="#45596A" font-weight="normal" text-anchor="start">Fixed settings; five development folds. Lower log-loss is better.</text>
+<text x="20.00" y="119.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">Model</text>
+<text x="270.00" y="119.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="bold" text-anchor="middle">Original</text>
+<text x="420.00" y="119.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="bold" text-anchor="middle">Alternative</text>
+<circle cx="575.00" cy="111.00" r="5" fill="#45596A"/>
+<text x="589.00" y="119.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="start">One fold</text>
+<polygon points="735.00,103.00 743.00,111.00 735.00,119.00 727.00,111.00" fill="#45596A" stroke="white" stroke-width="1.5"/>
+<text x="750.00" y="119.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="start">Pooled loss</text>
+<text x="1360.00" y="119.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="end">Log-loss (log scale)</text>
+<line x1="20.00" y1="132.00" x2="1380.00" y2="132.00" stroke="#9BAAB0" stroke-width="1.4" opacity="1"/>
+<line x1="601.92" y1="133.00" x2="601.92" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="601.92" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">0.1</text>
+<line x1="696.26" y1="133.00" x2="696.26" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="696.26" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">0.15</text>
+<line x1="815.12" y1="133.00" x2="815.12" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="815.12" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">0.25</text>
+<line x1="924.48" y1="133.00" x2="924.48" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="924.48" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">0.4</text>
+<line x1="1018.82" y1="133.00" x2="1018.82" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="1018.82" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">0.6</text>
+<line x1="1137.68" y1="133.00" x2="1137.68" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="1137.68" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">1</text>
+<line x1="1232.02" y1="133.00" x2="1232.02" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="1232.02" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">1.5</text>
+<line x1="1350.87" y1="133.00" x2="1350.87" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="1350.87" y="613.00" font-family="Arial, sans-serif" font-size="20" fill="#45596A" font-weight="normal" text-anchor="middle">2.5</text>
+<text x="20.00" y="177.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="normal" text-anchor="start">Prevalence</text>
+<text x="270.00" y="177.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="normal" text-anchor="middle">0.4340</text>
+<line x1="931.96" y1="157.00" x2="949.55" y2="157.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="942.91" cy="157.00" r="5.5" fill="#006D77"/>
+<circle cx="949.55" cy="157.00" r="5.5" fill="#006D77"/>
+<circle cx="947.50" cy="157.00" r="5.5" fill="#006D77"/>
+<circle cx="945.00" cy="157.00" r="5.5" fill="#006D77"/>
+<circle cx="931.96" cy="157.00" r="5.5" fill="#006D77"/>
+<polygon points="943.47,148.00 952.47,157.00 943.47,166.00 934.47,157.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="177.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="normal" text-anchor="middle">0.4437</text>
+<line x1="899.87" y1="183.00" x2="1036.23" y2="183.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="906.05" cy="183.00" r="5.5" fill="#743E86"/>
+<circle cx="900.96" cy="183.00" r="5.5" fill="#743E86"/>
+<circle cx="899.87" cy="183.00" r="5.5" fill="#743E86"/>
+<circle cx="945.00" cy="183.00" r="5.5" fill="#743E86"/>
+<circle cx="1036.23" cy="183.00" r="5.5" fill="#743E86"/>
+<polygon points="948.61,174.00 957.61,183.00 948.61,192.00 939.61,183.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="211.00" x2="1380.00" y2="211.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="252.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">Ordinary GLM</text>
+<text x="270.00" y="252.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="normal" text-anchor="middle">0.2237</text>
+<line x1="763.37" y1="232.00" x2="819.30" y2="232.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="773.93" cy="232.00" r="5.5" fill="#006D77"/>
+<circle cx="805.33" cy="232.00" r="5.5" fill="#006D77"/>
+<circle cx="780.23" cy="232.00" r="5.5" fill="#006D77"/>
+<circle cx="819.30" cy="232.00" r="5.5" fill="#006D77"/>
+<circle cx="763.37" cy="232.00" r="5.5" fill="#006D77"/>
+<polygon points="789.30,223.00 798.30,232.00 789.30,241.00 780.30,232.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="252.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="normal" text-anchor="middle">0.4544</text>
+<line x1="880.64" y1="258.00" x2="1019.93" y2="258.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="902.24" cy="258.00" r="5.5" fill="#743E86"/>
+<circle cx="909.02" cy="258.00" r="5.5" fill="#743E86"/>
+<circle cx="880.64" cy="258.00" r="5.5" fill="#743E86"/>
+<circle cx="1019.93" cy="258.00" r="5.5" fill="#743E86"/>
+<circle cx="1006.20" cy="258.00" r="5.5" fill="#743E86"/>
+<polygon points="954.17,249.00 963.17,258.00 954.17,267.00 945.17,258.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="286.00" x2="1380.00" y2="286.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="327.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">Ridge</text>
+<text x="270.00" y="327.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="normal" text-anchor="middle">0.2222</text>
+<line x1="752.81" y1="307.00" x2="824.37" y2="307.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="782.37" cy="307.00" r="5.5" fill="#006D77"/>
+<circle cx="795.32" cy="307.00" r="5.5" fill="#006D77"/>
+<circle cx="778.18" cy="307.00" r="5.5" fill="#006D77"/>
+<circle cx="824.37" cy="307.00" r="5.5" fill="#006D77"/>
+<circle cx="752.81" cy="307.00" r="5.5" fill="#006D77"/>
+<polygon points="787.68,298.00 796.68,307.00 787.68,316.00 778.68,307.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="327.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="bold" text-anchor="middle">0.3648</text>
+<line x1="776.30" y1="333.00" x2="1006.59" y2="333.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="911.77" cy="333.00" r="5.5" fill="#743E86"/>
+<circle cx="776.30" cy="333.00" r="5.5" fill="#743E86"/>
+<circle cx="826.78" cy="333.00" r="5.5" fill="#743E86"/>
+<circle cx="900.13" cy="333.00" r="5.5" fill="#743E86"/>
+<circle cx="1006.59" cy="333.00" r="5.5" fill="#743E86"/>
+<polygon points="903.04,324.00 912.04,333.00 903.04,342.00 894.04,333.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="361.00" x2="1380.00" y2="361.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="402.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">SVM</text>
+<text x="270.00" y="402.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="normal" text-anchor="middle">0.1366</text>
+<line x1="610.52" y1="382.00" x2="728.80" y2="382.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="626.19" cy="382.00" r="5.5" fill="#006D77"/>
+<circle cx="692.02" cy="382.00" r="5.5" fill="#006D77"/>
+<circle cx="693.73" cy="382.00" r="5.5" fill="#006D77"/>
+<circle cx="728.80" cy="382.00" r="5.5" fill="#006D77"/>
+<circle cx="610.52" cy="382.00" r="5.5" fill="#006D77"/>
+<polygon points="674.42,373.00 683.42,382.00 674.42,391.00 665.42,382.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="402.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="normal" text-anchor="middle">0.4480</text>
+<line x1="882.37" y1="408.00" x2="1017.23" y2="408.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="974.82" cy="408.00" r="5.5" fill="#743E86"/>
+<circle cx="882.37" cy="408.00" r="5.5" fill="#743E86"/>
+<circle cx="884.96" cy="408.00" r="5.5" fill="#743E86"/>
+<circle cx="950.13" cy="408.00" r="5.5" fill="#743E86"/>
+<circle cx="1017.23" cy="408.00" r="5.5" fill="#743E86"/>
+<polygon points="950.87,399.00 959.87,408.00 950.87,417.00 941.87,408.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="436.00" x2="1380.00" y2="436.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="477.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">RF</text>
+<text x="270.00" y="477.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="normal" text-anchor="middle">0.1277</text>
+<line x1="608.86" y1="457.00" x2="684.08" y2="457.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="608.86" cy="457.00" r="5.5" fill="#006D77"/>
+<circle cx="680.74" cy="457.00" r="5.5" fill="#006D77"/>
+<circle cx="654.89" cy="457.00" r="5.5" fill="#006D77"/>
+<circle cx="684.08" cy="457.00" r="5.5" fill="#006D77"/>
+<circle cx="657.97" cy="457.00" r="5.5" fill="#006D77"/>
+<polygon points="658.86,448.00 667.86,457.00 658.86,466.00 649.86,457.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="477.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="normal" text-anchor="middle">0.4820</text>
+<line x1="871.80" y1="483.00" x2="1077.81" y2="483.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="904.75" cy="483.00" r="5.5" fill="#743E86"/>
+<circle cx="871.80" cy="483.00" r="5.5" fill="#743E86"/>
+<circle cx="916.33" cy="483.00" r="5.5" fill="#743E86"/>
+<circle cx="1077.81" cy="483.00" r="5.5" fill="#743E86"/>
+<circle cx="994.93" cy="483.00" r="5.5" fill="#743E86"/>
+<polygon points="967.89,474.00 976.89,483.00 967.89,492.00 958.89,483.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="511.00" x2="1380.00" y2="511.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="552.00" font-family="Arial, sans-serif" font-size="23" fill="#183646" font-weight="bold" text-anchor="start">DNN</text>
+<text x="270.00" y="552.00" font-family="Arial, sans-serif" font-size="23" fill="#006D77" font-weight="bold" text-anchor="middle">0.1225</text>
+<line x1="574.30" y1="532.00" x2="682.24" y2="532.00" stroke="#006D77" stroke-width="2.2" opacity="0.45"/>
+<circle cx="574.30" cy="532.00" r="5.5" fill="#006D77"/>
+<circle cx="682.24" cy="532.00" r="5.5" fill="#006D77"/>
+<circle cx="644.86" cy="532.00" r="5.5" fill="#006D77"/>
+<circle cx="680.43" cy="532.00" r="5.5" fill="#006D77"/>
+<circle cx="647.82" cy="532.00" r="5.5" fill="#006D77"/>
+<polygon points="649.12,523.00 658.12,532.00 649.12,541.00 640.12,532.00" fill="#006D77" stroke="white" stroke-width="1.5"/>
+<text x="420.00" y="552.00" font-family="Arial, sans-serif" font-size="23" fill="#743E86" font-weight="normal" text-anchor="middle">1.2713</text>
+<line x1="910.11" y1="558.00" x2="1332.08" y2="558.00" stroke="#743E86" stroke-width="2.2" opacity="0.45"/>
+<circle cx="1332.08" cy="558.00" r="5.5" fill="#743E86"/>
+<circle cx="915.85" cy="558.00" r="5.5" fill="#743E86"/>
+<circle cx="910.11" cy="558.00" r="5.5" fill="#743E86"/>
+<circle cx="1289.34" cy="558.00" r="5.5" fill="#743E86"/>
+<circle cx="1208.50" cy="558.00" r="5.5" fill="#743E86"/>
+<polygon points="1193.53,549.00 1202.53,558.00 1193.53,567.00 1184.53,558.00" fill="#743E86" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="586.00" x2="1380.00" y2="586.00" stroke="#D7DFE2" stroke-width="1" opacity="1"/>
+<text x="20.00" y="653.00" font-family="Arial, sans-serif" font-size="21" fill="#45596A" font-weight="normal" text-anchor="start">Original: exact profiles. Alternative: exact profiles and matching 50-row positions.</text>
+<text x="20.00" y="678.00" font-family="Arial, sans-serif" font-size="18" fill="#45596A" font-weight="normal" text-anchor="start">Lines span fold minima and maxima, not confidence intervals. Some fold points overlap.</text>
+</svg>
